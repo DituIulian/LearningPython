@@ -1,6 +1,11 @@
 import functions
 import FreeSimpleGUI as sG
 import time
+import os
+
+if not os.path.exists("todos.txt"):
+    with open("todos.txt", "w") as f:
+        pass
 
 sG.theme("Dark")
 
@@ -44,6 +49,8 @@ while True:
                 window["todos"].update(values=todos)
             except IndexError:
                 sG.popup("Please select a to-do item", font=("Helvetica", 18))
+            except ValueError:
+                sG.popup("To-do item not found", font=("Helvetica", 18))
         case "Complete":
             try:
                 todo_to_complete = values["todos"][0]
@@ -57,7 +64,7 @@ while True:
         case "Exit":
             break
         case "todos":
-            window["todo"].update(value=values["todos"][0])
+            window["todo"].update(value=values["todos"][0].strip())
         case sG.WIN_CLOSED:
             break
 

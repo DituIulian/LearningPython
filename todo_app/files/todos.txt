@@ -1,3 +1,0 @@
-De adaugat git ignore
-De finalizat ceas
-Este mult window.read timeout de 100?
