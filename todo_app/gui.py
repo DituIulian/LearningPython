@@ -2,7 +2,9 @@ import functions
 import FreeSimpleGUI as sG
 import time
 
-clock = sG.Text("")
+sG.theme("Dark")
+
+clock = sG.Text("", key="clock")
 label = sG.Text("Type in a to-do item")
 input_box = sG.InputText(tooltip="Enter a to-do", key="todo")
 add_button = sG.Button("Add")
@@ -13,14 +15,15 @@ complete_button = sG.Button("Complete")
 exit_button = sG.Button("Exit")
 
 window = sG.Window("My To-Do App",
-                   layout=[[label],
-                           [input_box, add_button],
-                           [list_box, edit_button, complete_button],
-                           [exit_button]],
+                   layout=[[clock],
+                        [label],
+                        [input_box, add_button],
+                        [list_box, edit_button, complete_button],
+                        [exit_button]],
                    font=("Helvetica", 18))
 while True:
-    event, values = window.read()
-    print(event, values)
+    event, values = window.read(timeout=100)
+    window["clock"].update(value=time.strftime("%d-%b-%Y ,%H:%M:%S"))
     match event:
         case "Add":
             todos = functions.get_todos()
